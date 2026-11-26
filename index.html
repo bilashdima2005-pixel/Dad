@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Важное сообщение для папы 💚</title>
+    <style>
+        @import url('https://googleapis.com');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #a8e063 0%, #56ab2f 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Летающие сердечки на фоне */
+        .hearts-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -50px;
+            font-size: 24px;
+            animation: floatUp linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Карточка слайда */
+        .card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+            padding: 40px 30px;
+            border-radius: 30px;
+            box-shadow: 0 20px 50px rgba(27, 77, 14, 0.3);
+            text-align: center;
+            max-width: 420px;
+            width: 90%;
+            z-index: 10;
+            position: relative;
+            border: 4px solid #c5f0a4;
+            transition: transform 0.3s ease;
+        }
+
+        /* Индикатор слайдов (точки сверху) */
+        .dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 25px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #d0ebc0;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: #439a1d;
+            width: 25px;
+            border-radius: 10px;
+        }
+
+        /* Слайды */
+        .slide {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .emoji-big {
+            font-size: 65px;
+            margin-bottom: 15px;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h1 {
+            color: #235312;
+            font-size: 26px;
+            line-height: 1.4;
+            margin-bottom: 30px;
+            font-weight: 800;
+        }
+
+        /* Кнопки */
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            position: relative;
+            min-height: 55px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #56ab2f 0%, #3b871a 100%);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 18px;
+            font-weight: 800;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Nunito', sans-serif;
+            box-shadow: 0 8px 20px rgba(67, 154, 29, 0.3);
+            transition: all 0.2s ease;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(67, 154, 29, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        /* Убегающая кнопка "Нет" */
+        #noBtn {
+            background: #e0e0e0;
+            color: #666;
+            box-shadow: none;
+            padding: 15px 25px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hearts-container" id="hearts"></div>
+
+    <div class="card">
+        <div class="dots">
+            <div class="dot active"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        </div>
+
+        <!-- Слайд 1 -->
+        <div class="slide active">
+            <div class="emoji-big">💚</div>
+            <h1>привет папа👋</h1>
+            <div class="buttons">
+                <button onclick="nextSlide()">Дальше</button>
+            </div>
+        </div>
+
+        <!-- Слайд 2 -->
+        <div class="slide">
+            <div class="emoji-big">🤫</div>
+            <h1>тут такая ситуация</h1>
+            <div class="buttons">
+                <button onclick="nextSlide()">Слушаю...</button>
+            </div>
+        </div>
+
+        <!-- Слайд 3 -->
+        <div class="slide">
+            <div class="emoji-big">🎁</div>
+            <h1>мне немного не хватает денег на подарок маме?!</h1>
+            <div class="buttons">
+                <button onclick="nextSlide()">Дальше</button>
+            </div>
+        </div>
+
+        <!-- Слайд 4 -->
+        <div class="slide">
+            <div class="emoji-big">🥺</div>
+            <h1>можешь мне перевести пожалуста 350 рублей 😊</h1>
+            <div class="buttons">
+                <button onclick="nextSlide()">Конечно!</button>
+                <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">Нет</button>
+            </div>
+        </div>
+
+        <!-- Слайд 5 -->
+        <div class="slide">
+            <div class="emoji-big">🥳</div>
+            <h1>пока 👋😀</h1>
+            <div class="buttons">
+                <button onclick="restart()">Сначала</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+
+        function nextSlide() {
+            slides[currentSlide].classList.remove('active');
+            dots[currentSlide].classList.remove('active');
+            
+            currentSlide++;
+            
+            if (currentSlide >= slides.length) {
+                currentSlide = 0;
+            }
+            
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+
+            // На последнем слайде запускаем салют из сердечек
+            if (currentSlide === slides.length - 1) {
+                for (let i = 0; i < 30; i++) {
+                    setTimeout(createHeart, i * 50);
+                }
+            }
+        }
+
+        function restart() {
+            slides[currentSlide].classList.remove('active');
+            dots[currentSlide].classList.remove('active');
+            currentSlide = 0;
+            slides[0].classList.add('active');
+            dots[0].classList.add('active');
+            
+            // Возвращаем кнопку "Нет" на место
+            const noBtn = document.getElementById('noBtn');
+            noBtn.style.position = 'static';
+        }
+
+        // Логика убегающей кнопки
+        function moveButton() {
+            const noBtn = document.getElementById('noBtn');
+            const x = Math.random() * 200 - 100;
+            const y = Math.random() * 200 - 100;
+            noBtn.style.position = 'relative';
+            noBtn.style.transform = `translate(${x}px, ${y}px)`;
+        }
+
+        // Генерация летающих сердечек
+        function createHeart() {
+            const heartsContainer = document.getElementById('hearts');
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            
+            const emojis = ['💚', '💖', '🍀', '✨', '🌱'];
+            heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            
+            heartsContainer.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        // Запускаем фоновые сердечки каждые 400мс
+        setInterval(createHeart, 400);
+    </script>
+</body>
+</html>
